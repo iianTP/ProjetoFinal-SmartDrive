@@ -44,16 +44,16 @@ A arquitetura emprega um escalonador cooperativo baseado em temporizadores, rece
 
 ```mermaid
 flowchart LR
-    GPS[NEO-6M] -->|USART1| MCU[STM32L476RG]
-    GYRO[L3G4200D] <-->|I2C1| MCU
-    ADC[PCF8591] <-->|I2C1| MCU
+    GPS[NEO-6M] -->|"USART1<br/>PA9 (RX) / PA10 (TX)"| MCU[STM32L476RG]
+    GYRO[L3G4200D] <-->|"I2C1<br/>PB8 (SCL) / PB9 (SDA)"| MCU
+    ADC[PCF8591] <-->|"I2C1<br/>PB8 (SCL) / PB9 (SDA)"| MCU
     LDR[LDR] --> ADC
     NTC[Termistor NTC] --> ADC
     POT[Potenciômetro] --> ADC
-    MCU -->|I2C1| OLED[OLED SSD1315]
+    MCU -->|"I2C1<br/>PB8 (SCL) / PB9 (SDA)"| OLED[OLED SSD1315]
     MCU -->|USART2| PC[Computador / ST-LINK VCP]
-    B1[Botão B1] -->|GPIO| MCU
-    MCU -->|GPIO| LD2[LED LD2]
+    B1[Botão B1] -->|"GPIO<br/>PA13"| MCU
+    MCU -->|"GPIO<br/>PA5"| LD2[LED LD2]
 ```
 
 O barramento I²C1 é compartilhado entre o giroscópio, o conversor analógico-digital e o display. As interfaces USART1 e USART2 são independentes, separando a comunicação com o GPS da transmissão de telemetria.
