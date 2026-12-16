@@ -26,6 +26,9 @@ static char line_buf[NMEA_MAX_LEN];
 static uint8_t line_idx = 0;
 static uint32_t last_gps_tick = 0;
 
+static volatile bool uart_need_rearm = false;
+static uint32_t last_uart_rearm_tick = 0U;
+
 
 static bool NMEA_ValidateChecksum(const char *sentence) {
     if (sentence[0] != '$') return false;
@@ -162,10 +165,10 @@ static void NMEA_ParseGGA(const char *sentence) {
 // roteia a sentença validada para o parser correspondente
 static void NMEA_ProcessLine(const char *sentence) {
     if (!NMEA_ValidateChecksum(sentence)) {
-       // return; // Descarta linha corrompida
+    	return; // Descarta linha corrompida
     }
-    sys_state.gps_online = true;
-    last_gps_tick = HAL_GetTick();
+    //sys_state.gps_online = true;
+    //last_gps_tick = HAL_GetTick();
 
     if (strncmp(sentence + 3, "RMC", 3) == 0) {
         NMEA_ParseRMC(sentence);
@@ -184,6 +187,16 @@ void GPS_Init(UART_HandleTypeDef *huart) {
 }
 
 void GPS_Update(void) {
+
+	if (uart_need_rearm && (HAL_GetTick() - last_uart_rearm_tick) >= 20U) {
+		last_uart_rearm_tick = HAL_GetTick();
+		__HAL_UART_CLEAR_OREFLAG(gps_huart);
+		__HAL_UART_CLEAR_FEFLAG(gps_huart);
+		__HAL_UART_CLEAR_NEFLAG(gps_huart);
+		if (HAL_UART_Receive_IT(gps_huart, &rx_byte, 1U) == HAL_OK) {
+			uart_need_rearm = false;
+		}
+	}
 
     uint16_t processed = 0;
 
@@ -215,10 +228,10 @@ void GPS_Update(void) {
     }
 
     if ((HAL_GetTick() - last_gps_tick) > GPS_TIMEOUT_MS) {
-        //sys_state.gps_online = false;
-        //sys_state.gps_fix_valid = false;
-        //sys_state.speed_kmh = 0.0f;
-        //sys_state.satellites = 0;
+        sys_state.gps_online = false;
+    	sys_state.gps_fix_valid = false;
+    	sys_state.speed_kmh = 0.0f;
+    	sys_state.satellites = 0;
     }
 }
 
@@ -242,6 +255,7 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart) {
         __HAL_UART_CLEAR_OREFLAG(huart);
         __HAL_UART_CLEAR_FEFLAG(huart);
         __HAL_UART_CLEAR_NEFLAG(huart);
-        HAL_UART_Receive_IT(huart, &rx_byte, 1U);
+        uart_need_rearm = true;
+        //HAL_UART_Receive_IT(huart, &rx_byte, 1U);
     }
 }
