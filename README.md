@@ -52,7 +52,7 @@ flowchart LR
     POT[Potenciômetro] --> ADC
     MCU -->|"I2C1<br/>PB8 (SCL) / PB9 (SDA)"| OLED[OLED SSD1315]
     MCU -->|USART2| PC[Computador / ST-LINK VCP]
-    B1[Botão B1] -->|"GPIO<br/>PA13"| MCU
+    B1[Botão B1] -->|"GPIO<br/>PC13"| MCU
     MCU -->|"GPIO<br/>PA5"| LD2[LED LD2]
 ```
 
