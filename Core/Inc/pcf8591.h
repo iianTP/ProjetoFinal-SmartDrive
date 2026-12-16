@@ -19,7 +19,7 @@
 // Mapeamento dos canais analógicos (ajuste 0..3 conforme a ligação na placa)
 #define PCF_CH_LDR          0U
 #define PCF_CH_THERM        1U
-#define PCF_CH_POT          2U   // Obs.: no módulo YL-40, o potenciômetro fica no canal 3
+#define PCF_CH_POT          3U
 
 bool PCF8591_Init(I2C_HandleTypeDef *hi2c);
 void PCF8591_Update(I2C_HandleTypeDef *hi2c);
