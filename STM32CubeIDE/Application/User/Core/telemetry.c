@@ -19,7 +19,17 @@ void Telemetry_Update(UART_HandleTypeDef *huart) {
     }
 
     int len = snprintf(telem_buf, sizeof(telem_buf),
-        "TIME=%s\nGPS=%s\nLAT=%.5f\nLON=%.5f\nSPD=%.1f\nGX=%.2f\nGY=%.2f\nGZ=%.2f\nTEMP=%.1f\nLIGHT=%.0f\nEVT=%s\n\r\n",
+        "TIME = %s\n"
+        "GPS STATUS = %s\n"
+        "LATITUDE = %.5fº\n"
+        "LONGITUDE = %.5fº\n"
+        "SPEED = %.1f Km/h\n"
+        "GYRO_X = %.2f\n"
+        "GYRO_Y = %.2f\n"
+        "GYRO_Z = %.2f\n"
+        "TEMPERATURE = %.1fºC\n"
+        "LIGHT = %.0f%%\n"
+        "EVENT = %s\n\r\n",
         sys_state.utc_time,
         sys_state.gps_fix_valid ? "VALID" : "INVALID",
         sys_state.latitude,
