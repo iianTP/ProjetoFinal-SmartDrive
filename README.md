@@ -44,7 +44,7 @@ A arquitetura emprega um escalonador cooperativo baseado em temporizadores, rece
 
 ```mermaid
 flowchart LR
-    GPS[NEO-6M] -->|"USART1<br/><small>PA9 (RX) / PA10 (TX Pull-Up)</small>"| MCU[STM32L476RG]
+    GPS[NEO-6M] -->|"USART1<br/><small>PA9 (RX) <br/> PA10 (TX Pull-Up)</small>"| MCU[STM32L476RG]
     GYRO[L3G4200D] <-->|"I2C1<br/><small>PB8 (SCL) / PB9 (SDA)</small>"| MCU
     ADC[PCF8591] <-->|"I2C1<br/><small>PB8 (SCL) / PB9 (SDA)</small>"| MCU
     LDR[LDR] --> ADC
